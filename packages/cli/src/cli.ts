@@ -1,5 +1,5 @@
 import { spawn, execSync } from "child_process";
-import { Notifier } from "../../notifier/src/index";
+import { Notifier } from "@crashcue/notifier";
 import { resolveCliDefaultSoundPath } from "./utils/resolve-assets";
 import Conf from "conf";
 import fs from "fs";

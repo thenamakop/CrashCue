@@ -30,14 +30,10 @@ export async function installPowerShell(): Promise<void> {
   console.log("📦 Installing CrashCue PowerShell Integration...");
 
   // 1. Prepare Paths
-  let notifierPath = path.resolve(__dirname, "../../../notifier");
-  if (!fs.existsSync(path.join(notifierPath, "package.json"))) {
-    // Fallback or error
-    notifierPath = path.resolve(__dirname, "../../../notifier");
-  }
-
-  const nativeScriptPath = path.join(notifierPath, "native-windows.ps1");
-  const soundPath = path.resolve(notifierPath, "../../assets/faahhhhhh.wav");
+  // After esbuild bundling, __dirname is the dist/ directory.
+  // native-windows.ps1 and assets/faahhhhhh.wav are copied there by build.js.
+  const nativeScriptPath = path.resolve(__dirname, "native-windows.ps1");
+  const soundPath = path.resolve(__dirname, "assets", "faahhhhhh.wav");
 
   // 2. Construct Injection Block
   const startMarker = "# <crashcue-start>";

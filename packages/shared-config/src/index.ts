@@ -4,7 +4,7 @@ import os from "os";
 import {
   DEFAULT_SOUND_PATH,
   resolveSoundPath,
-} from "../../shared-assets/src/index";
+} from "@crashcue/shared-assets";
 
 export interface CrashCueConfig {
   sound?: string;

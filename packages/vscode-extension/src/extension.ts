@@ -31,6 +31,14 @@ export class ExtensionController {
       windowsHide: true, // Hide window on Windows
     });
 
+    child.on("error", (err: NodeJS.ErrnoException) => {
+      if (err.code === "ENOENT") {
+        vscode.window.showWarningMessage(
+          "CrashCue: 'crashcue' CLI not found. Install it with: npm install -g crashcue"
+        );
+      }
+    });
+
     child.unref();
   }
 }

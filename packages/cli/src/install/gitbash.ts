@@ -14,14 +14,10 @@ export async function installGitBash(): Promise<void> {
   const bashrcPath = path.join(os.homedir(), ".bashrc");
   const backupPath = `${bashrcPath}.crashcue.bak`;
 
-  let notifierPath = path.resolve(__dirname, "../../../notifier");
-  if (!fs.existsSync(path.join(notifierPath, "package.json"))) {
-    // Fallback or error
-    notifierPath = path.resolve(__dirname, "../../../notifier");
-  }
-
-  const nativeScriptPath = path.join(notifierPath, "native-windows.ps1");
-  const soundPath = path.resolve(notifierPath, "../../assets/faahhhhhh.wav");
+  // After esbuild bundling, __dirname is the dist/ directory.
+  // native-windows.ps1 and assets/faahhhhhh.wav are copied there by build.js.
+  const nativeScriptPath = path.resolve(__dirname, "native-windows.ps1");
+  const soundPath = path.resolve(__dirname, "assets", "faahhhhhh.wav");
 
   // Escape paths for Bash (forward slashes)
   const escapedScriptPath = nativeScriptPath.split(path.sep).join("/");

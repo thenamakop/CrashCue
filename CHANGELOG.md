@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.4
+
+- Fix production CLI packaging and relative asset path resolution in powershell.ts and gitbash.ts.
+- Correct relative filesystem-based imports to workspace-resolved package names for stable bundling.
+- Gracefully handle CLI execution errors (ENOENT) in VS Code extension startup.
+- Add GitHub Actions CI/CD release workflow for automated semantic versioning checks and npm/VSCE releases.
+
 ## v0.2.3
 
 - Make CLI npm installs fully self-contained by removing monorepo-only package dependencies.

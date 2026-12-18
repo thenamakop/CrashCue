@@ -1,42 +1,48 @@
-# CrashCue (VSCode Extension)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/thenamakop/CrashCue/master/assets/CrashCue_Banner_img.png" alt="CrashCue: audible terminal failure notifications" width="720">
+</p>
 
-[![npm](https://img.shields.io/npm/v/crashcue)](https://www.npmjs.com/package/crashcue)
-[![Visual Studio Marketplace](https://img.shields.io/visual-studio-marketplace/v/thenamakop.crashcue-vscode)](https://marketplace.visualstudio.com/items?itemName=thenamakop.crashcue-vscode)
+# CrashCue for VS Code
 
-CrashCue is a lightweight CLI that plays an audible notification when terminal commands fail.
+[![Marketplace](https://img.shields.io/visual-studio-marketplace/v/thenamakop.crashcue-vscode?style=flat-square)](https://marketplace.visualstudio.com/items?itemName=thenamakop.crashcue-vscode)
+[![npm](https://img.shields.io/npm/v/crashcue?style=flat-square&label=cli)](https://www.npmjs.com/package/crashcue)
 
-This VSCode extension triggers the globally installed `crashcue` CLI when a task fails.
+This extension plays a sound when a VS Code task fails, so you can look away from a long build and still hear when it breaks.
 
-VSCode extension requires globally installed CrashCue CLI.
+It needs the CrashCue CLI. The extension just calls `crashcue test` whenever a task exits with a non-zero code.
 
-## Install (CLI)
+## Setup
 
-```bash
-npm install -g crashcue
+1. Install the CLI:
+
+   ```bash
+   npm install -g crashcue
+   ```
+
+2. Install this extension from the Extensions view (search for "CrashCue"), or run:
+
+   ```bash
+   code --install-extension thenamakop.crashcue-vscode
+   ```
+
+3. Run a task (Terminal → Run Task…). When it fails, you hear the sound.
+
+If `crashcue` is not on your PATH, the extension shows a warning with the install command.
+
+## What it covers
+
+It reacts to VS Code tasks, such as the ones in `tasks.json` or your npm scripts run from the task picker. For commands you type yourself in a terminal, use `crashcue run <command>` or `crashcue install` from the CLI. See the [CLI README](https://www.npmjs.com/package/crashcue).
+
+## Mute
+
+Silence the extension without uninstalling it by adding this to your `settings.json`:
+
+```json
+{ "crashcue.muted": true }
 ```
+## Links
 
-## Install (VSCode Marketplace)
+- Source and issues: https://github.com/thenamakop/CrashCue
+- CLI on npm: https://www.npmjs.com/package/crashcue
 
-- Search for "CrashCue" in the Extensions view
-- Or run:
-
-```bash
-code --install-extension thenamakop.crashcue-vscode
-```
-
-## Development
-
-This package is intentionally not part of the npm workspaces in this repository.
-
-```bash
-cd packages/vscode-extension
-npm install
-npm run build
-```
-
-Package the VSIX:
-
-```bash
-cd packages/vscode-extension
-npx --yes @vscode/vsce package
-```
+MIT licensed. Made by Maulik Gupta.

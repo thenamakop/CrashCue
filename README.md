@@ -1,6 +1,7 @@
 [![npm](https://img.shields.io/npm/v/crashcue?style=for-the-badge)](https://www.npmjs.com/package/crashcue)
 [![Visual Studio Marketplace](https://img.shields.io/visual-studio-marketplace/v/thenamakop.crashcue-vscode?style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=thenamakop.crashcue-vscode)
-[![CI](https://img.shields.io/github/actions/workflow/status/thenamakop/CrashCue/ci.yml?branch=master&style=for-the-badge)](https://github.com/thenamakop/CrashCue/actions/workflows/ci.yml)
+[![CI (CLI)](https://img.shields.io/github/actions/workflow/status/thenamakop/CrashCue/ci-cli.yml?branch=master&style=for-the-badge&label=CI%20(CLI))](https://github.com/thenamakop/CrashCue/actions/workflows/ci-cli.yml)
+[![CI (VS Code)](https://img.shields.io/github/actions/workflow/status/thenamakop/CrashCue/ci-vscode.yml?branch=master&style=for-the-badge&label=CI%20(VS%20Code))](https://github.com/thenamakop/CrashCue/actions/workflows/ci-vscode.yml)
 [![license](https://img.shields.io/npm/l/crashcue?style=for-the-badge)](LICENSE)
 
 ![CrashCue – Audible terminal failure notifications](assets/CrashCue_Banner_img.png)

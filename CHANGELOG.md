@@ -5,7 +5,9 @@
 - Fix production CLI packaging and relative asset path resolution in powershell.ts and gitbash.ts.
 - Correct relative filesystem-based imports to workspace-resolved package names for stable bundling.
 - Gracefully handle CLI execution errors (ENOENT) in VS Code extension startup.
-- Add GitHub Actions CI/CD release workflow for automated semantic versioning checks and npm/VSCE releases.
+- Fix clean-checkout builds: the CLI bundle now resolves `@crashcue/notifier`, `@crashcue/shared-assets` and `@crashcue/shared-config` from their sources, so no prior package build is needed.
+- Make the packaging check find the installed package under both `node_modules` (Windows) and `lib/node_modules` (macOS/Linux).
+- Remove the release workflow; releases are published manually.
 
 ## v0.2.3
 

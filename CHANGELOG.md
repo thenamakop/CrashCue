@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.5
+
+- Update three bundled dependencies for security advisories: `shell-quote` (used by `play-sound`), `fast-uri` (used by `conf` through Ajv) and `semver` (used by `conf`). CrashCue never feeds them outside input. `shell-quote` only checks that fixed audio-player names exist on macOS and Linux, and `conf` is used without a schema or migrations, so the Ajv and `semver` code paths are not exercised. The updates keep the shipped copies current.
+- Fix `--debug-cli-check`: it is now only honoured before `run`. After `run` it reaches the child command like any other argument.
+- Update development dependencies within their ranges (`npm audit fix`).
+- The VS Code extension is unchanged and stays at 0.2.4.
+
 ## v0.2.4
 
 - Fix production CLI packaging and relative asset path resolution in powershell.ts and gitbash.ts.

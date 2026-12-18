@@ -9,7 +9,7 @@ interface CliConfig {
   ignoreCommands: string[];
 }
 
-function readCliVersion(): string {
+export function readCliVersion(): string {
   const pkgJsonPath = path.resolve(__dirname, "..", "package.json");
   try {
     const raw = fs.readFileSync(pkgJsonPath, "utf8");

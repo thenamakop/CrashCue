@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { CLI } from "./cli";
+import { readCliVersion } from "./diagnostics";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
@@ -148,5 +149,7 @@ yargs(hideBin(process.argv))
         await cli.resetConfig();
       });
   })
+  // yargs cannot find package.json from the bundle, so --version printed "unknown".
+  .version(readCliVersion())
   .help()
   .parse();

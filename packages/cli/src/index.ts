@@ -22,7 +22,26 @@ if (process.argv.includes("--debug-cli-check")) {
   process.exit(0);
 }
 
-yargs(hideBin(process.argv))
+// yargs would swallow --version, --help and -h even after `run`, so split off
+// the command before yargs sees it. Only `run --help` and `run --version`
+// (which cannot be commands) still go to yargs.
+const rawArgs = hideBin(process.argv);
+if (
+  rawArgs[0] === "run" &&
+  !["--help", "-h", "--version"].includes(rawArgs[1] ?? "")
+) {
+  const command = rawArgs[1] === "--" ? rawArgs.slice(2) : rawArgs.slice(1);
+  if (command.length === 0) {
+    console.error("Please provide a command to run");
+    process.exit(1);
+  }
+  cli.run(command).then((code) => process.exit(code));
+} else {
+  runYargs();
+}
+
+function runYargs() {
+yargs(rawArgs)
   .scriptName("crashcue")
   .usage("$0 <cmd> [args]")
   .command(
@@ -153,3 +172,4 @@ yargs(hideBin(process.argv))
   .version(readCliVersion())
   .help()
   .parse();
+}

@@ -7,6 +7,9 @@
 - Gracefully handle CLI execution errors (ENOENT) in VS Code extension startup.
 - Fix clean-checkout builds: the CLI bundle now resolves `@crashcue/notifier`, `@crashcue/shared-assets` and `@crashcue/shared-config` from their sources, so no prior package build is needed.
 - Make the packaging check find the installed package under both `node_modules` (Windows) and `lib/node_modules` (macOS/Linux).
+- Fix `crashcue run` quoting on Windows: the command now runs as one shell string, so `crashcue run cmd /c exit 3` returns 3 and arguments with spaces or quotes arrive intact. This also removes Node's DEP0190 warning.
+- Fix `crashcue --version`, which printed `unknown` from the bundled CLI.
+- Write real READMEs for the npm and Marketplace pages.
 - Remove the release workflow; releases are published manually.
 
 ## v0.2.3

@@ -62,6 +62,12 @@ async function main() {
     format: "cjs",
     sourcemap: false,
     external: [],
+    // Bundle workspace packages from source so a clean checkout builds without their dist/.
+    alias: {
+      "@crashcue/notifier": path.join(repoRoot, "packages", "notifier", "src", "index.ts"),
+      "@crashcue/shared-assets": path.join(repoRoot, "packages", "shared-assets", "src", "index.ts"),
+      "@crashcue/shared-config": path.join(repoRoot, "packages", "shared-config", "src", "index.ts"),
+    },
   });
 
   copyBuildAssets(repoRoot);

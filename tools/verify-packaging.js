@@ -56,7 +56,13 @@ function main() {
     { cwd: repoRoot },
   );
 
-  const installedPkgDir = path.join(prefixDir, "node_modules", "crashcue");
+  // Global installs land in prefix/node_modules on Windows, prefix/lib/node_modules elsewhere.
+  const installedPkgDir = [
+    path.join(prefixDir, "node_modules", "crashcue"),
+    path.join(prefixDir, "lib", "node_modules", "crashcue"),
+  ].find((dir) => fs.existsSync(dir));
+  if (!installedPkgDir)
+    throw new Error(`crashcue not found under ${prefixDir}`);
   const installedEntry = path.join(installedPkgDir, "dist", "index.js");
   const installedAssetsDir = path.join(installedPkgDir, "dist", "assets");
   const installedWav = path.join(installedAssetsDir, "faahhhhhh.wav");

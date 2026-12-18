@@ -70,6 +70,21 @@ describe("built CLI", () => {
     );
   });
 
+  test("--debug-cli-check is honoured before run", () => {
+    const res = crashcue("--debug-cli-check");
+    expect(res.stdout).toContain("CrashCue CLI is executable!");
+    expect(res.status).toBe(0);
+  });
+
+  test("--debug-cli-check after run reaches the child instead", () => {
+    const script = path.join(home, "argv-debug.js");
+    fs.writeFileSync(script, "console.log(process.argv.slice(2).join('|'))");
+    const res = crashcue("run", "node", script, "--debug-cli-check");
+    expect(res.stdout).not.toContain("CrashCue CLI is executable!");
+    expect(res.stdout.trim()).toBe("--debug-cli-check");
+    expect(res.status).toBe(0);
+  });
+
   test("run with no command fails with a message", () => {
     const res = crashcue("run");
     expect(res.status).toBe(1);

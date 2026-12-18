@@ -17,7 +17,11 @@ if (process.argv.includes("--version") || process.argv.includes("--help")) {
   // Okay, I will add it before yargs execution.
 }
 
-if (process.argv.includes("--debug-cli-check")) {
+// After `run` the flag belongs to the child command, so only look before it.
+if (
+  hideBin(process.argv)[0] !== "run" &&
+  process.argv.includes("--debug-cli-check")
+) {
   console.log("CrashCue CLI is executable!");
   process.exit(0);
 }

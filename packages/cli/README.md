@@ -71,6 +71,13 @@ crashcue config reset    # back to the default sound
 
 `crashcue doctor` tells you whether the sound file is found and whether the PowerShell and Git Bash integrations are installed. If you open an issue, attach the output of `crashcue doctor --report`. It leaves out usernames, paths and environment values.
 
+## Known limitations
+
+`crashcue run` hands your command to the shell as one string, and everything after the command reaches it unchanged, including `--version` and `--help`. On Windows:
+
+- If the program is a `.cmd` or `.bat` file (npm is one), an argument that contains a double quote together with any of `&` `|` `<` `>` `^` `(` `)` or `%` isn't guaranteed to arrive intact. Normal `.exe` programs are fine.
+- `%VAR%` expands the way it would in cmd.exe.
+
 ## VS Code
 
 There is a companion extension that plays the sound when a VS Code task fails. It uses this CLI, so install this first.

@@ -8,6 +8,8 @@
 - Fix clean-checkout builds: the CLI bundle now resolves `@crashcue/notifier`, `@crashcue/shared-assets` and `@crashcue/shared-config` from their sources, so no prior package build is needed.
 - Make the packaging check find the installed package under both `node_modules` (Windows) and `lib/node_modules` (macOS/Linux).
 - Fix `crashcue run` quoting on Windows: the command now runs as one shell string, so `crashcue run cmd /c exit 3` returns 3 and arguments with spaces or quotes arrive intact. This also removes Node's DEP0190 warning.
+- Pass every flag after the command through to it: `crashcue run npm --version` now prints npm's version instead of crashcue's. `crashcue run -- <command>` also works, and `crashcue run --help` still shows crashcue's own help.
+- Declare the `crashcue.muted` setting in the VS Code extension so it shows up in Settings.
 - Fix `crashcue --version`, which printed `unknown` from the bundled CLI.
 - Write real READMEs for the npm and Marketplace pages.
 - Remove the release workflow; releases are published manually.

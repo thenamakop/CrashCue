@@ -72,6 +72,15 @@ crashcue unmute
 
 ---
 
+## Known limitations
+
+`crashcue run` hands your command to the shell as one string, and everything after the command reaches it unchanged, including `--version` and `--help`. On Windows:
+
+- If the program is a `.cmd` or `.bat` file (npm is one), an argument that contains a double quote together with any of `&` `|` `<` `>` `^` `(` `)` or `%` isn't guaranteed to arrive intact. Normal `.exe` programs are fine.
+- `%VAR%` expands the way it would in cmd.exe.
+
+---
+
 ## Architecture
 
 CrashCue is structured as a professional multi-package workspace:

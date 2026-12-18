@@ -25,6 +25,18 @@
     "onCommand:crashcue.run",
     "onCommand:crashcue.test"
   ],
+  "contributes": {
+    "configuration": {
+      "title": "CrashCue",
+      "properties": {
+        "crashcue.muted": {
+          "type": "boolean",
+          "default": false,
+          "description": "Don't play a sound when a task fails."
+        }
+      }
+    }
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "vscode:prepublish": "npm run build",

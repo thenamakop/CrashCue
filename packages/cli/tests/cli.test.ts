@@ -119,7 +119,6 @@ describe("CrashCue CLI (Windows-Safe)", () => {
       await cli.run([cmd]);
       expect(mockSpawn).toHaveBeenCalledWith(
         cmd,
-        [],
         expect.objectContaining({ shell: true }),
       );
     });
@@ -129,8 +128,7 @@ describe("CrashCue CLI (Windows-Safe)", () => {
       const args = ["echo", "hello world", ""];
       await cli.run(args);
       expect(mockSpawn).toHaveBeenCalledWith(
-        "echo",
-        ['"hello world"', '""'],
+        'echo "hello world" ""',
         expect.objectContaining({ shell: true }),
       );
     });
@@ -140,8 +138,7 @@ describe("CrashCue CLI (Windows-Safe)", () => {
       const args = ["echo", "hello world", "don't", ""];
       await cli.run(args);
       expect(mockSpawn).toHaveBeenCalledWith(
-        "echo",
-        ["'hello world'", "'don'\\''t'", "''"],
+        "echo 'hello world' 'don'\\''t' ''",
         expect.objectContaining({ shell: true }),
       );
     });
@@ -211,8 +208,7 @@ describe("CrashCue CLI (Windows-Safe)", () => {
       const complexCmd = ["node", "-e", 'console.log("hello world")'];
       await cli.run(complexCmd);
       expect(mockSpawn).toHaveBeenCalledWith(
-        "node",
-        expect.arrayContaining(['"-e"', '"console.log(\\"hello world\\")"']),
+        'node -e ^"console.log^(\\^"hello world\\^"^)^"',
         expect.objectContaining({ shell: true }),
       );
     });

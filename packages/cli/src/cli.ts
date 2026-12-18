@@ -1,6 +1,7 @@
 import { spawn, execSync } from "child_process";
 import { Notifier } from "@crashcue/notifier";
 import { resolveCliDefaultSoundPath } from "./utils/resolve-assets";
+import { buildCommand } from "./utils/quote";
 import Conf from "conf";
 import fs from "fs";
 import path from "path";
@@ -69,27 +70,9 @@ export class CLI {
     return new Promise((resolve) => {
       // Windows-safe execution: spawn needs to run in a shell for complex commands or simple executables sometimes
       // { shell: true } is generally safer for "running a command string" behavior on Windows
-      const [cmd, ...cmdArgs] = args;
-
-      const quote = (arg: string): string => {
-        if (process.platform === "win32") {
-          // Windows cmd.exe quoting
-          if (arg === "") return '""';
-          // Escape double quotes
-          let escaped = arg.replace(/"/g, '\\"');
-          return `"${escaped}"`;
-        } else {
-          // Unix sh quoting
-          if (arg === "") return "''";
-          // Escape single quotes
-          return `'${arg.replace(/'/g, "'\\''")}'`;
-        }
-      };
-
-      // We must quote arguments because shell: true means they are joined into a command string
-      const quotedArgs = cmdArgs.map(quote);
-
-      const child = spawn(cmd, quotedArgs, {
+      // One command string and no args array: with shell: true Node only
+      // concatenates args anyway, and passing them triggers DEP0190.
+      const child = spawn(buildCommand(args, process.platform), {
         shell: true,
         stdio: "inherit",
       });

@@ -1,6 +1,6 @@
 {
   "name": "crashcue-monorepo",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "private": true,
   "description": "A lightweight CLI utility that plays an audible notification when your terminal command fails.",
   "main": "packages/cli/dist/index.js",
